@@ -17,5 +17,13 @@ submitButton.addEventListener('click', (e) => {
 });
 
 displayAllButton.addEventListener('click', () => {
-    result.innerHTML = tasks.join('<br>');
+    result.innerHTML = '';
+
+    tasks.forEach(task => {
+        const div = document.createElement('div');
+        div.className = 'task';
+        div.textContent = task;
+
+        result.appendChild(div);
+    });
 });
