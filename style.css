@@ -43,9 +43,14 @@ h1{
 }
 
 .task {
-    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
     padding: 10px;
-    margin-top: 10px;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.task button {
+    background-color: red;
+    padding: 5px 10px;
 }

@@ -13,17 +13,33 @@ submitButton.addEventListener('click', (e) => {
     }
     tasks.push(input.value);
     input.value = '';
+    renderTasks();
     
 });
 
-displayAllButton.addEventListener('click', () => {
+
+function renderTasks() {
     result.innerHTML = '';
 
-    tasks.forEach(task => {
-        const div = document.createElement('div');
-        div.className = 'task';
-        div.textContent = task;
+    tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.className = 'task';
 
-        result.appendChild(div);
+        const span = document.createElement('span');
+        span.textContent = task;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'X';
+        deleteBtn.style.backgroundColor = 'red';
+
+        deleteBtn.addEventListener('click', () => {
+            tasks.splice(index, 1);
+            renderTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+
+        result.appendChild(li);
     });
-});
+}
